@@ -266,10 +266,10 @@ img {
   background-image:
     linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.66) 0%,
-      rgba(255, 255, 255, 0.48) 38%,
-      rgba(255, 255, 255, 0.18) 62%,
-      rgba(255, 255, 255, 0.04) 76%
+      rgba(234, 242, 255, 0.92) 0%,
+      rgba(234, 242, 255, 0.76) 32%,
+      rgba(234, 242, 255, 0.38) 58%,
+      rgba(234, 242, 255, 0.06) 78%
     ),
     url("../image/hero.jpg");
   background-repeat: no-repeat;
@@ -413,7 +413,7 @@ img {
 
 .destinations .card-img-top {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   height: auto;
   object-fit: cover;
   border-radius: 0 !important;
@@ -438,6 +438,58 @@ img {
 .destinations .card-title i {
   color: var(--primary);
   font-size: 12px;
+}
+
+.destinations .destination-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.destinations .destination-card-heading .card-title {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Rating bintang: latar abu, isi emas sebesar persentase --rating */
+.destination-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.destination-rating strong {
+  color: var(--dark);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.destination-rating-stars {
+  position: relative;
+  display: inline-block;
+  color: #d7dfeb;
+  font-size: 11px;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.destination-rating-stars::before,
+.destination-rating-fill::after {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  content: "\f005\f005\f005\f005\f005";
+}
+
+.destination-rating-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--rating);
+  overflow: hidden;
+  color: #f0a500;
+  white-space: nowrap;
 }
 
 .destinations .card-text {
@@ -831,6 +883,10 @@ img {
   font-weight: 800;
   margin: 0 0 8px;
   color: var(--dark);
+}
+
+.package-rating {
+  margin: 0 0 6px;
 }
 
 .package-meta {
@@ -1362,9 +1418,9 @@ button:active {
     padding: 64px 16px 36px;
     background: linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.92) 0,
-      rgba(255, 255, 255, 0.72) 58%,
-      rgba(255, 255, 255, 0.18) 100%
+      rgba(234, 242, 255, 0.94) 0,
+      rgba(234, 242, 255, 0.76) 58%,
+      rgba(234, 242, 255, 0.18) 100%
     );
   }
 
@@ -1767,8 +1823,97 @@ button:active {
   line-height: 1.5;
 }
 
-.travel-testimonial-grid {
-  --bs-gutter-y: 1rem;
+/* CAROUSEL TESTIMONI: 3 kartu per slide + navigasi manual */
+.travel-testimonial-carousel {
+  max-width: 1140px;
+  margin: 0 auto 46px;
+}
+
+.travel-testimonial-carousel .carousel-inner {
+  border-radius: 18px;
+}
+
+.travel-testimonial-slide {
+  padding: 4px 52px 12px;
+}
+
+.travel-testimonial-carousel .carousel-item {
+  min-height: 260px;
+}
+
+.travel-testimonial-carousel .travel-testimonial-card {
+  min-height: 244px;
+  justify-content: space-between;
+}
+
+/* Panah navigasi: lingkaran putih dengan ikon chevron */
+.travel-testimonial-carousel .carousel-control-prev,
+.travel-testimonial-carousel .carousel-control-next {
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d6e5ff;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 16px rgba(15, 31, 61, 0.12);
+  opacity: 1;
+  transform: translateY(-50%);
+  transition:
+    background-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.travel-testimonial-carousel .carousel-control-prev { left: 0; }
+.travel-testimonial-carousel .carousel-control-next { right: 0; }
+
+.travel-testimonial-carousel .carousel-control-prev:hover,
+.travel-testimonial-carousel .carousel-control-next:hover {
+  background: #eef5ff;
+  box-shadow: 0 8px 20px rgba(20, 93, 219, 0.16);
+}
+
+.travel-testimonial-carousel .carousel-control-prev-icon,
+.travel-testimonial-carousel .carousel-control-next-icon {
+  width: 16px;
+  height: 16px;
+  background-image: none;
+}
+
+.travel-testimonial-carousel .carousel-control-prev-icon::after,
+.travel-testimonial-carousel .carousel-control-next-icon::after {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 15px;
+  color: var(--primary);
+}
+
+.travel-testimonial-carousel .carousel-control-prev-icon::after { content: "\f053"; }
+.travel-testimonial-carousel .carousel-control-next-icon::after { content: "\f054"; }
+
+/* Indikator titik: titik aktif memanjang */
+.travel-testimonial-carousel .carousel-indicators {
+  bottom: -30px;
+  margin: 0;
+  gap: 6px;
+}
+
+.travel-testimonial-carousel .carousel-indicators [data-bs-target] {
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #b9cdf0;
+  opacity: 1;
+  transition:
+    width var(--transition),
+    background-color var(--transition);
+}
+
+.travel-testimonial-carousel .carousel-indicators .active {
+  width: 24px;
+  border-radius: 999px;
+  background: var(--primary);
 }
 
 .travel-testimonial-card {
@@ -1880,10 +2025,6 @@ button:active {
     padding: 24px 18px;
   }
 
-/* TESTIMONIALS: kartu ulasan pelanggan dengan rating */
-.travel-testimonials {
-    padding: var(--section-padding) 0;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1891,12 +2032,26 @@ button:active {
     grid-template-columns: 1fr;
   }
 
+  .travel-testimonial-slide {
+    padding: 4px 42px 12px;
+  }
+
   .travel-testimonial-card {
     padding: 22px 20px;
+  }
+
+  .travel-testimonial-carousel .carousel-control-prev,
+  .travel-testimonial-carousel .carousel-control-next {
+    width: 38px;
+    height: 38px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .travel-testimonial-carousel .carousel-item {
+    transition: none;
+  }
+
   .travel-testimonial-card,
   .nusa-why-card,
   .nusa-why-card > i,
