@@ -117,6 +117,10 @@ if (bookingModal && bookingForm) {
   // Layar tahap lanjutan dan tombol aksinya
   const paymentScreen = document.querySelector("#booking-payment");
   const paymentTotal = document.querySelector("#booking-payment-total");
+  const paymentDetail = document.querySelector("#booking-payment-detail");
+  const paymentMethodInputs = Array.from(
+    bookingModal.querySelectorAll('input[name="payment-method"]'),
+  );
   const successScreen = document.querySelector("#booking-success");
   const sendRequestButton = document.querySelector("#booking-send-request");
   const paymentBackButton = document.querySelector("#booking-payment-back");
@@ -140,6 +144,58 @@ if (bookingModal && bookingForm) {
       month: "long",
       year: "numeric",
     }).format(new Date(`${date}T00:00:00`));
+
+  // DATA DUMMY: detail rekening/akun untuk tiap metode pembayaran
+  const paymentDetails = {
+    "Transfer Bank": [
+      { label: "BCA", value: "1234567890", note: "a.n. PT Jelajah Nusa" },
+      { label: "BNI", value: "0987654321", note: "a.n. PT Jelajah Nusa" },
+    ],
+    "E-Wallet": [
+      { label: "GoPay", value: "0812-3456-7890", note: "a.n. JelajahNusa" },
+      { label: "OVO", value: "0812-3456-7891", note: "a.n. JelajahNusa" },
+    ],
+    "Kartu Debit/Kredit": [
+      {
+        label: "Nomor kartu",
+        value: "4111 1111 1111 1111",
+        note: "Contoh kartu Visa (dummy)",
+      },
+      { label: "Masa berlaku", value: "12/29", note: "CVV 123" },
+    ],
+  };
+
+  // FUNCTION: Tampilkan detail metode pembayaran yang sedang dipilih
+  const renderPaymentDetail = () => {
+    if (!paymentDetail) {
+      return;
+    }
+    const selectedMethod = bookingModal.querySelector(
+      'input[name="payment-method"]:checked',
+    );
+    const items = selectedMethod
+      ? paymentDetails[selectedMethod.value]
+      : null;
+    if (!items) {
+      paymentDetail.innerHTML = "";
+      return;
+    }
+    paymentDetail.innerHTML = `
+      <p class="booking-payment-detail-title">${selectedMethod.value} (dummy)</p>
+      <ul>
+        ${items
+          .map(
+            (item) => `
+              <li>
+                <span>${item.label}</span>
+                <strong>${item.value}</strong>
+                <small>${item.note}</small>
+              </li>`,
+          )
+          .join("")}
+      </ul>
+    `;
+  };
 
   // Atur tanggal minimum input = hari ini (tidak boleh mundur)
   const localToday = new Date();
@@ -381,7 +437,13 @@ if (bookingModal && bookingForm) {
     review.hidden = true;
     paymentScreen.hidden = false;
     paymentTotal.textContent = totalElement.textContent;
+    renderPaymentDetail();
     setBookingStep(3);
+  });
+
+  // EVENT: ganti metode pembayaran -> perbarui detail rekening/akun
+  paymentMethodInputs.forEach((input) => {
+    input.addEventListener("change", renderPaymentDetail);
   });
 
   // EVENT: kembali dari pembayaran ke review
